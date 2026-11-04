@@ -72,6 +72,12 @@
 @keyframes popfade{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}
 @media(max-width:650px){.pop-slide.active{grid-template-columns:1fr}.pop-slides{min-height:340px}.pop-slide-symbol{width:65px;height:65px;font-size:28px}.pop-slide h4{font-size:19px}}
 @media(prefers-reduced-motion:reduce){.pop-slide{animation:none}}
+
+/* SERVIS: ordenação por coluna (apenas apresentação, sem modificar Supabase) */
+th .servis-sort-btn{display:inline-flex;align-items:center;justify-content:center;margin-left:5px;padding:1px 5px;min-width:21px;min-height:21px;border:1px solid #496782;border-radius:5px;background:#1e3851;color:#eaf6ff;cursor:pointer;font:inherit;font-size:12px;vertical-align:middle}
+th .servis-sort-btn:hover,th .servis-sort-btn:focus-visible{background:#236f79;outline:1px solid #45d9cb}
+th .servis-sort-btn[aria-pressed="true"]{background:#087e83;border-color:#59e6d8;color:#fff}
+
 </style><script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head><body>
@@ -1085,5 +1091,81 @@ function teamScore(person,month){const r=rankData(person,month),os=r.os,osAnswer
 function renderSeparateRankings(){const root=$('separateRankings');if(!root)return;const month=$('separateRankingMonth')?.value||new Date().toISOString().slice(0,7);const healthy=rankPeople.map(p=>({p,s:monthSummary(p.name,month)})).filter(x=>x.s.has&&x.s.average!==null).sort((a,b)=>b.s.average-a.s.average);const performance=rankPeople.map(p=>teamScore(p,month)).sort((a,b)=>(b.score??-1)-(a.score??-1));
  root.innerHTML=`<div class="panel"><h2>Saúde das Carteiras</h2><p class="muted">Ranking pela nota média informada no fechamento mensal; não representa desempenho individual da colaboradora.</p><div class="scroll"><table><thead><tr><th>Posição</th><th>Carteira</th><th>Nota média</th><th>Realizadas</th><th>Pendentes</th></tr></thead><tbody>${healthy.map((x,i)=>`<tr><td>#${i+1}</td><td>${esc(x.p.name)}</td><td>${x.s.average.toFixed(2).replace('.',',')}</td><td>${x.s.done}</td><td>${x.s.pending}</td></tr>`).join('')||'<tr><td colspan="5">Nenhuma média informada nesta competência.</td></tr>'}</tbody></table></div></div><div class="panel"><h2>Desempenho da Equipe</h2><p class="muted">Indicadores de execução registrados: retorno ao síndico, demandas de gestão no prazo e pendências resolvidas. Pesos de referência: 30%, 25% e 20%; os 25% restantes aguardam métricas próprias. Pontuação recalculada apenas sobre os indicadores disponíveis — veja a cobertura.</p><div class="scroll"><table><thead><tr><th>Posição</th><th>Responsável</th><th>Índice parcial</th><th>Cobertura da fórmula</th><th>O.S. respondidas</th><th>Demandas concluídas</th></tr></thead><tbody>${performance.map((x,i)=>`<tr><td>${x.score===null?'—':'#'+(i+1)}</td><td>${esc(x.person)}</td><td>${x.score===null?'Sem dados':x.score.toFixed(1)+'%'}</td><td>${x.coverage}%</td><td>${x.answered}/${x.os}</td><td>${x.done}/${x.demands}</td></tr>`).join('')}</tbody></table></div><p class="muted">O.S. atribuídas por carteira não identificam necessariamente quem deu o retorno. Use este ranking como visão operacional preliminar, não para avaliar pessoas individualmente. O percentual de cumprimento no prazo só será preciso se a data de conclusão estiver registrada corretamente.</p></div>`;
 }
+
+</script>
+<script>
+
+/* Ordenação de tabelas no navegador: nenhum INSERT/UPDATE no Supabase. */
+(()=>{
+ const collator=new Intl.Collator('pt-BR',{numeric:true,sensitivity:'base'});
+ const attr='data-servis-sort';
+ const excludedHeader=/^(ações|acao|ações disponíveis|posição)$/i;
+ function keyOf(cell){
+   const raw=(cell?.textContent||'').replace(/\s+/g,' ').trim();
+   if(!raw||raw==='—'||raw==='-')return {missing:true,value:''};
+   const br=raw.match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+   if(br)return {value:Number(br[3]+br[2]+br[1]),numeric:true};
+   const iso=raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+   if(iso)return {value:Number(iso[1]+iso[2]+iso[3]),numeric:true};
+   if(/^[+-]?(?:R\$\s*)?[\d.]+(?:,\d+)?\s*%?$/.test(raw)){
+      const v=Number(raw.replace(/R\$|%|\s/g,'').replace(/\./g,'').replace(',','.'));
+      if(Number.isFinite(v))return {value:v,numeric:true};
+   }
+   return {value:raw};
+ }
+ function reorder(table,index,dir){
+   const body=table.tBodies[0]; if(!body)return;
+   const rows=Array.from(body.rows);
+   if(rows.length<2||rows.some(row=>row.cells.length<=index||row.cells[0]?.colSpan>1))return;
+   rows.sort((a,b)=>{
+      const x=keyOf(a.cells[index]),y=keyOf(b.cells[index]);
+      if(x.missing||y.missing)return x.missing===y.missing?0:(x.missing?1:-1);
+      const cmp=x.numeric&&y.numeric?x.value-y.value:collator.compare(String(x.value),String(y.value));
+      return dir==='asc'?cmp:-cmp;
+   });
+   // Move só as linhas da tabela exibida, sem alterar registros salvos.
+   const fragment=document.createDocumentFragment();rows.forEach(r=>fragment.appendChild(r));body.appendChild(fragment);
+ }
+ function attach(root=document){
+   const tables=[];
+   if(root.nodeType===1&&root.matches?.('table'))tables.push(root);
+   root.querySelectorAll?.('table').forEach(t=>tables.push(t));
+   tables.forEach(table=>{
+      if(table.closest('.pop-guide,.pop-table')||!table.tHead||!table.tBodies.length)return;
+      Array.from(table.tHead.rows[0]?.cells||[]).forEach((th,i)=>{
+         if(th.querySelector('.servis-sort-btn')||excludedHeader.test(th.textContent.trim()))return;
+         const label=th.textContent.trim();if(!label)return;
+         const btn=document.createElement('button');
+         btn.type='button';btn.className='servis-sort-btn';btn.textContent='↕';
+         btn.title='Ordenar por '+label;btn.setAttribute('aria-label','Ordenar por '+label);
+         btn.setAttribute('aria-pressed','false');
+         btn.addEventListener('click',e=>{
+            e.preventDefault();e.stopPropagation();
+            const previous=table.getAttribute(attr);
+            const direction=previous===i+':asc'?'desc':'asc';
+            table.setAttribute(attr,i+':'+direction);
+            table.querySelectorAll('.servis-sort-btn').forEach(b=>{b.textContent='↕';b.setAttribute('aria-pressed','false')});
+            btn.textContent=direction==='asc'?'↑':'↓';btn.setAttribute('aria-pressed','true');
+            reorder(table,i,direction);
+         });
+         th.appendChild(btn);
+      });
+   });
+ }
+ const init=()=>{
+    attach(document);
+    // Novas tabelas criadas ao navegar no dashboard também recebem os botões.
+    const ob=new MutationObserver(mutations=>{
+       for(const m of mutations){
+         for(const node of m.addedNodes){
+           if(node.nodeType===1&&(node.matches?.('table')||node.querySelector?.('table'))){attach(node)}
+         }
+       }
+    });
+    ob.observe(document.body,{childList:true,subtree:true});
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
+ else init();
+})();
 
 </script></body></html>
