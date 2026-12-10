@@ -85,7 +85,44 @@ th .servis-sort-btn[aria-pressed="true"]{background:#087e83;border-color:#59e6d8
 <div id="system" class="hidden"><aside class="sidebar"><div class="brand"><div class="logo"><img src="logo-servis.png" alt="Servis"></div><small>SUCESSO DO CLIENTE</small></div><div class="profile"><img id="avatar" class="avatar" src="logo-servis.png" alt="Foto de perfil"><div><strong id="who"></strong><small id="role"></small></div></div><nav class="menu"><button data-page="visao" class="active">▦ Visão executiva</button><button data-page="carteiras">▤ Carteiras de todas as filiais</button><button data-page="resultados">◈ Resultados por Carteira</button><button data-page="assistente">✦ Assistente SC • Prioridades</button><button data-page="diaria">☑ Gestão Diária da Equipe</button><button data-page="implantacao">▣ Gestão de Implantações</button><button data-page="fechamento">▥ Fechamento gerencial</button><button data-page="processos">▣ Processos do SC</button><button data-page="demandas">☷ Demandas de Gestão & O.S.</button><button data-page="pesquisas">☆ Pesquisas</button><button data-page="pendencias">⚑ Pendências da equipe</button><button data-page="fiscalizacao">◎ Fiscalização</button><button data-page="estrategica">◇ Gestão estratégica</button><button data-page="estrutura">♧ Estrutura & regras</button><button data-page="exportacao">⚙ Dados & exportação</button><button data-page="usuarios">♙ Gestão de usuários</button></nav><button id="logout" class="btn">Sair</button></aside>
 <main class="main"><div class="topline"><div><div class="eyebrow">Painel gerencial • Sucesso do Cliente</div><h1>Dashboard Executivo <span>| Servis</span></h1><p class="muted">Carteiras, O.S., pesquisas, pendências e rastreabilidade</p></div><div class="actions"><div class="notification-wrap"><button id="bell" class="btn">🔔 Notificações <span id="bellCount" class="count hidden">0</span></button><div id="notificationPanel" class="notification-panel hidden"><div class="topline"><h3>Notificações</h3><button class="btn small" id="readAll">Marcar lidas</button></div><div id="notificationList"></div></div></div><button id="reload" class="btn">↻ Atualizar</button></div></div><span id="currentPage" class="tag">Visão executiva</span><p id="notice" class="status"></p>
 <section id="assistente" class="page"><div class="panel"><div class="topline"><div><h2>✦ Assistente SC — Plano de ação diário</h2><p class="muted">Análise automática dos registros disponíveis no Supabase. Não é uma IA generativa conectada: os alertas usam regras verificáveis e são recalculados ao atualizar o painel.</p></div><button class="btn primary" id="assistantRefresh">↻ Reavaliar prioridades</button></div><div class="search"><select id="assistantScope"><option value="">Todas as carteiras</option><option>Josy</option><option>Nicole</option><option>Paula</option><option>Tayane</option><option>Juliana</option></select><select id="assistantPriority"><option value="">Todas as prioridades</option><option value="critica">Crítica</option><option value="alta">Alta</option><option value="normal">Acompanhar</option></select></div><div id="assistantCards" class="grid"></div></div><div class="panel"><h2>O que precisamos fazer hoje</h2><div id="assistantActions"></div><div id="scNewAlerts"></div></div><div class="panel"><h2>Acompanhamentos registrados</h2><p class="muted">Compromissos salvos no Supabase permanecem mesmo que o alerta inicial desapareça. Cobranças vencidas ou de hoje aparecem primeiro.</p><div id="assistantFollowups"></div></div><div class="panel"><h2>Resumo de acompanhamento por carteira</h2><div id="assistantByOwner"></div><p class="muted">A equipe precisa manter os status e prazos atualizados para que os lembretes sejam confiáveis. O sistema não envia notificações fora da página.</p></div></section>
-<section id="diaria" class="page"><div class="panel"><h2>Gestão Diária da Equipe</h2><p class="muted">Agenda, prioridades e checklist. Pesquisas são informadas como quantidade, sem duplicar registros do SCBI.</p><div class="search"><input type="date" id="scDay"><button class="btn" id="scDailyReload">Atualizar</button></div><div class="grid" id="scDailyKpi"></div><p id="scDailyMsg" class="status"></p></div><div class="panel" id="scDailyCreate"><h3>Nova atividade</h3><form class="form" id="scDailyForm"><label>Responsável<select name="owner"></select></label><label>Horário (opcional)<input name="hora" type="time"></label><label class="full">Atividade<input name="titulo" required maxlength="300"></label><label>Prioridade<select name="prioridade"><option>Normal</option><option>Alta</option><option>Crítica</option></select></label><label>Meta (quantidade)<input name="meta" type="number" min="1" max="1000" value="1" required></label><button class="btn primary">Cadastrar</button></form></div><div class="panel" id="scDailyList"></div></section>
+<section id="diaria" class="page"><div class="panel"><h2>Gestão Diária da Equipe</h2><p class="muted">Agenda, prioridades e checklist. Pesquisas são informadas como quantidade, sem duplicar registros do SCBI.</p><div class="search"><input type="date" id="scDay"><button class="btn" id="scDailyReload">Atualizar</button></div><div class="grid" id="scDailyKpi"></div><p id="scDailyMsg" class="status"></p></div><div class="panel" id="scDailyCreate"><h3>Nova atividade</h3><form class="form" id="scDailyForm"><label>Responsável<select name="owner"></select></label><label>Horário (opcional)<input name="hora" type="time"></label><label class="full">Atividade<input name="titulo" required maxlength="300"></label><label>Prioridade<select name="prioridade"><option>Normal</option><option>Alta</option><option>Crítica</option></select></label><label>Meta (quantidade)<input name="meta" type="number" min="1" max="1000" value="1" required></label><label>Categoria<select name="sc_categoria"><option>Geral</option><option>Pesquisas</option><option>Atendimentos</option><option>Cadastros</option><option>Pendências</option><option>O.S.</option><option>Contratos</option><option>Implantações</option><option>Outros</option></select></label><label class="full">Detalhes<textarea name="sc_detalhes" maxlength="10000"></textarea></label><button class="btn primary">Cadastrar</button></form></div>
+<div class="panel" id="scImportPanel">
+ <h3>Importar planejamento ou relatório completo</h3>
+ <p class="muted">Cole o texto ou envie TXT, CSV, JSON, XLSX ou PDF com texto. O conteúdo completo fica guardado no histórico. Revise os itens antes de salvar. A importação é exclusiva da administradora.</p>
+ <div class="form">
+  <label>Colaboradora<select id="scImportOwner"></select></label>
+  <label>Tipo<select id="scImportType"><option value="planejamento">Planejamento diário</option><option value="realizado">Relatório realizado</option></select></label>
+  <label class="full">Arquivo (até 5 MB)<input id="scImportFile" type="file" accept=".txt,.csv,.json,.xlsx,.xls,.pdf"></label>
+  <label class="full">Relatório completo<textarea id="scImportText" rows="9" maxlength="200000" placeholder="Atividade;Categoria;Meta;Realizado;Prioridade;Horário;Observação&#10;Pesquisas de satisfação;Pesquisas;16;12;Alta;09:00;Retornos em acompanhamento"></textarea></label>
+ </div>
+ <p class="muted">CSV/planilha: Atividade, Categoria, Meta, Realizado, Prioridade, Horário, Observação. JSON: lista com titulo, categoria, meta, realizado, prioridade, hora e detalhes. Em texto livre, cada linha vira um item para revisão; quantidades não informadas precisam ser preenchidas. Datas e colaboradora são escolhidas na tela.</p>
+ <div class="actions"><button class="btn primary" id="scPrepareImport" type="button">Revisar importação</button><button class="btn" id="scDownloadTemplate" type="button">Baixar modelo CSV</button></div>
+ <p id="scImportMessage" class="status" role="status"></p>
+ <div id="scImportReview" class="hidden">
+  <p id="scImportContext" class="muted"></p>
+  <p class="muted">Para atualizar uma atividade existente, selecione o vínculo. O realizado informado substitui a quantidade atual, como total do dia; não é somado. Atividades sem vínculo no relatório realizado serão registradas como extras.</p>
+  <div class="scroll"><table><thead><tr><th>Usar</th><th>Atividade e detalhes</th><th>Categoria</th><th>Meta</th><th>Realizado</th><th>Prioridade / horário</th><th>Vínculo no dia</th></tr></thead><tbody id="scImportRows"></tbody></table></div>
+  <div class="actions"><button class="btn primary" id="scConfirmImport" type="button">Salvar itens revisados e relatório</button><button class="btn" id="scCancelImport" type="button">Cancelar revisão</button></div>
+ </div>
+</div>
+<div class="panel">
+ <div class="topline"><h3>Planejado × realizado</h3><select id="scDailyOwnerFilter" style="max-width:220px" aria-label="Filtrar colaboradora"></select></div>
+ <p class="muted">Percentual por atividades planejadas concluídas. Quantidades são comparadas por categoria; atividades extras aparecem separadamente. A transferência mantém a pendência na data original e cria apenas o saldo no dia seguinte.</p>
+ <div id="scDailyCompare" class="scroll"></div>
+ <div class="actions"><button class="btn" id="scCarryAll" type="button">Transferir pendências visíveis para o dia seguinte</button></div>
+</div>
+<div class="panel" id="scDailyList"></div>
+<div class="panel">
+ <h3>Histórico por colaboradora</h3>
+ <div class="search">
+  <label>Colaboradora<select id="scHistoryOwner"></select></label>
+  <label>Início<input id="scHistoryStart" type="date"></label>
+  <label>Fim<input id="scHistoryEnd" type="date"></label>
+  <button class="btn" id="scHistoryLoad" type="button">Consultar histórico</button>
+  <button class="btn" id="scHistoryExport" type="button" disabled>Exportar CSV</button>
+ </div>
+ <p id="scHistoryMessage" class="status" role="status"></p><div id="scHistoryResult"></div>
+</div></section>
 <section id="implantacao" class="page"><div class="panel"><h2>Gestão de Implantações</h2><p class="muted">Cronograma de 35 dias úteis (segunda a sexta, sem feriados). Etapas conforme POP em validação. A entrega operacional é prevista no DU30.</p><div class="grid" id="scImplKpi"></div><p class="status" id="scImplMsg"></p><button class="btn" id="scImplReload">Atualizar</button></div><div class="panel" id="scImplCreate"><h3>Nova implantação</h3><form class="form" id="scImplForm"><label>Condomínio<input name="condominio" required maxlength="200"></label><label>Responsável SC<select name="owner"></select></label><label>Data D0 (assinatura / início)<input name="inicio" type="date" required></label><label>Entrega acordada (opcional)<input name="entrega" type="date"></label><label>Total de unidades<input name="unidades" type="number" min="0" value="0" required></label><button class="btn primary">Cadastrar</button></form></div><div id="scImplList"></div></section><section id="fechamento" class="page"><div class="panel"><div class="topline"><div><h2>Fechamento mensal — Equipe e Carteiras</h2><p class="muted">Dados calculados por carteira; nenhuma pesquisa antiga precisa ser digitada novamente.</p></div><button class="btn" id="reportPrint">Imprimir relatório</button></div><div class="search"><label>Competência <input type="month" id="reportMonth"></label><button id="reportRefresh" class="btn">Gerar resumo</button></div><div id="reportCards" class="grid"></div></div><div class="panel"><h2>Comparação por carteira</h2><div id="reportTable" class="scroll"></div><p class="muted">O.S. do período = abertas naquele mês, conforme data de criação. A contagem de concluídas representa as O.S. daquele período que estão concluídas atualmente; não é uma taxa histórica de fechamento por data de resolução.</p></div></section>
 <section id="visao" class="page active"><div class="panel" style="border-left:4px solid var(--teal)"><div class="topline"><div><h2>✦ Prioridades do dia</h2><p class="muted" id="assistantHome">Os alertas serão exibidos após o carregamento.</p></div><button class="btn primary" data-page-direct="assistente">Abrir Assistente SC →</button></div></div><div id="ranking-visao" class="portfolio-rank"></div><div class="panel"><h2>Visão executiva</h2><p class="muted">Os indicadores são calculados automaticamente a partir dos registros. Para corrigi-los, edite o registro de origem.</p></div><div id="kpis" class="grid"></div><div class="panel"><h2>Distribuição das carteiras</h2><div id="distribution"></div></div></section>
 <section id="carteiras" class="page"><div id="ranking-carteiras" class="portfolio-rank"></div><div class="panel"><div class="topline"><div><h2>Carteiras de condomínios — todas as filiais</h2><p class="muted">Ceará, Secopi, Manaus e Maranhão. Selecione a filial para visualizar sua carteira.</p></div><button class="btn primary admin-only" data-new="condominios">+ Novo condomínio</button></div><div class="search"><input id="condoSearch" placeholder="Pesquisar condomínio, responsável, técnico ou supervisor"><select id="condoBranch"><option value="">Todas as filiais</option><option value="Ceará">Ceará</option><option value="Secopi">Secopi</option><option value="Manaus">Manaus</option><option value="Maranhão">Maranhão</option></select><select id="condoOwner"><option value="">Todas as responsáveis</option><option>Josy</option><option>Nicole</option><option>Paula</option><option>Tayane</option><option>Juliana</option><option>A definir</option></select></div><div id="branchSummary" class="grid"></div><p id="condoListCount" class="muted"></p><div class="scroll"><table><thead><tr><th>Condomínio</th><th>Filial</th><th>Responsável</th><th>Supervisor</th><th>Técnico</th><th>Ações</th></tr></thead><tbody id="condoRows"></tbody></table></div></div></section>
@@ -1180,8 +1217,8 @@ const kpi=(k,v)=>`<div class="kpi"><small>${esc(k)}</small><b>${v}</b></div>`;
 const allowed=()=>isAdmin()?owners:profile?.papel==='josy'?['Josy']:profile?.papel==='nicole'?['Nicole']:({Secopi:['Paula'],Manaus:['Tayane'],Maranhão:['Juliana']}[profile?.filial]||[]);
 const own=r=>allowed().includes(r.owner);
 function err(id,e){el(id).textContent=e?.message||String(e)}
-async function load(){if(!profile||!db)return;const token=++seq;for(const id of ['scDailyCreate','scImplCreate']){el(id).classList.toggle('hidden',!isAdmin());el(id).querySelector('select[name=owner]').innerHTML=owners.map(x=>`<option>${x}</option>`).join('')};daily=[];impl=[];render();const [a,b]=await Promise.all([db.from('sc_atividades_diarias').select('*').eq('dia',el('scDay').value).order('hora',{nullsFirst:false}),db.from('sc_implantacoes').select('*').order('inicio')]);if(token!==seq)return;daily=a.data||[];impl=b.data||[];el('scDailyMsg').textContent=a.error?'Não foi possível carregar: '+a.error.message:'';el('scImplMsg').textContent=b.error?'Não foi possível carregar: '+b.error.message:'';render()}
-function render(){el('scDailyKpi').innerHTML=kpi('Atividades',daily.length)+kpi('Concluídas',daily.filter(r=>r.realizado>=r.meta).length)+kpi('Críticas abertas',daily.filter(r=>r.prioridade==='Crítica'&&r.realizado<r.meta).length);el('scDailyList').innerHTML=owners.map(o=>{let rows=daily.filter(r=>r.owner===o);return rows.length?`<h3>${o}</h3>`+rows.sort((a,b)=>(b.prioridade==='Crítica')-(a.prioridade==='Crítica')).map(r=>`<article class="assistant-item ${r.prioridade==='Crítica'?'critica':'normal'}"><strong>${esc(r.titulo)}</strong><p>${esc(r.hora?.slice(0,5)||'Sem horário')} · ${esc(r.prioridade)} · ${r.realizado}/${r.meta}</p><label>Realizado <input style="max-width:110px" type="number" min="0" max="${r.meta}" value="${r.realizado}" data-sc-count="${r.id}" ${own(r)?'':'disabled'}></label> <button class="btn small" data-sc-save="${r.id}" ${own(r)?'':'disabled'}>Salvar</button> <button class="btn small" data-sc-done="${r.id}" ${own(r)?'':'disabled'}>Concluir</button></article>`).join(''):''}).join('')||'<p class="muted">Nenhuma atividade carregada para esta data.</p>';
+async function load(){if(!profile||!db)return;const token=++seq,uid=profile.user_id;for(const id of ['scDailyCreate','scImplCreate']){el(id).classList.toggle('hidden',!isAdmin());el(id).querySelector('select[name=owner]').innerHTML=owners.map(x=>`<option>${x}</option>`).join('')};daily=[];impl=[];render();const [a,b]=await Promise.all([scFetchAll('sc_atividades_diarias',q=>q.eq('dia',el('scDay').value).order('hora',{nullsFirst:false}).order('id')).then(data=>({data,error:null})).catch(error=>({data:[],error})),db.from('sc_implantacoes').select('*').order('inicio')]);if(token!==seq||uid!==profile?.user_id)return;daily=a.data||[];impl=b.data||[];el('scDailyMsg').textContent=a.error?'Não foi possível carregar: '+a.error.message:'';el('scImplMsg').textContent=b.error?'Não foi possível carregar: '+b.error.message:'';render()}
+function render(){scRenderDaily();
 const complete=r=>phases.every((_,i)=>r.etapas?.[i]===true), late=r=>!complete(r)&&phases.some((p,i)=>!r.etapas?.[i]&&du(r.inicio,p[1])<today());el('scImplKpi').innerHTML=kpi('Ativas',impl.filter(r=>!complete(r)).length)+kpi('Concluídas',impl.filter(complete).length)+kpi('Com atraso',impl.filter(late).length);
 el('scImplList').innerHTML=impl.map(r=>`<div class="panel"><h3>${esc(r.condominio)} · ${esc(r.owner)}</h3><p>D0 ${fmt(r.inicio)} · Entrega ${fmt(r.entrega||du(r.inicio,30))} · Encerramento ${fmt(du(r.inicio,35))}</p><p>${phases.filter((_,i)=>r.etapas?.[i]).length}/8 etapas · ${late(r)?'Em atraso':complete(r)?'Concluída':'Em andamento'}</p><label>Unidades cadastradas / ${r.unidades||'total não informado'} <input type="number" min="0" value="${r.cadastradas}" data-sc-cad="${r.id}" ${own(r)?'':'disabled'}></label>${phases.map((p,i)=>`<p><label><input type="checkbox" data-sc-phase="${r.id}:${i}" ${r.etapas?.[i]?'checked':''} ${own(r)?'':'disabled'}> ${p[0]} · DU${p[1]} · ${fmt(du(r.inicio,p[1]))} · ${p[2]}</label></p>`).join('')}<label>Última tratativa<textarea data-sc-note="${r.id}" ${own(r)?'':'disabled'}>${esc(r.observacao||'')}</textarea></label><button class="btn primary" data-sc-impl-save="${r.id}" ${own(r)?'':'disabled'}>Salvar andamento</button></div>`).join('')||'<p class="muted">Nenhuma implantação carregada.</p>';
 el('scNewAlerts').innerHTML='<h3>Alertas dos novos módulos</h3>'+daily.filter(r=>r.prioridade==='Crítica'&&r.realizado<r.meta&&r.dia===today()).map(r=>`<p class="status">${esc(r.owner)} · ${esc(r.titulo)}</p>`).join('')+impl.filter(late).map(r=>`<p class="status">Implantação em atraso: ${esc(r.condominio)} · ${esc(r.owner)}</p>`).join('')+'<button class="btn small" data-page-direct="diaria">Gestão diária</button> <button class="btn small" data-page-direct="implantacao">Implantações</button>';
@@ -1190,7 +1227,256 @@ async function save(table,values,id,msg){try{const q=id?db.from(table).update(va
 el('scDay').value=today();el('scDay').onchange=load;el('scDailyReload').onclick=load;el('scImplReload').onclick=load;
 el('scDailyForm').onsubmit=async e=>{e.preventDefault();let v=Object.fromEntries(new FormData(e.target));v.dia=el('scDay').value;v.hora=v.hora||null;v.meta=Number(v.meta);await save('sc_atividades_diarias',v,null,'scDailyMsg')};
 el('scImplForm').onsubmit=async e=>{e.preventDefault();let v=Object.fromEntries(new FormData(e.target));v.entrega=v.entrega||null;v.unidades=Number(v.unidades);await save('sc_implantacoes',v,null,'scImplMsg')};
-document.addEventListener('click',async e=>{const d=e.target.dataset;if(d.scSave||d.scDone){let id=d.scSave||d.scDone,r=daily.find(x=>x.id===id);if(!r||!own(r))return;let n=d.scDone?r.meta:Number(document.querySelector(`[data-sc-count="${id}"]`).value);if(!Number.isInteger(n)||n<0||n>r.meta)return err('scDailyMsg','Quantidade inválida');await save('sc_atividades_diarias',{realizado:n},id,'scDailyMsg')}if(d.scImplSave){let id=d.scImplSave,r=impl.find(x=>x.id===id);if(!r||!own(r))return;let n=Number(document.querySelector(`[data-sc-cad="${id}"]`).value);if(!Number.isInteger(n)||n<0||(r.unidades>0&&n>r.unidades))return err('scImplMsg','Quantidade inválida');let etapas=phases.map((_,i)=>document.querySelector(`[data-sc-phase="${id}:${i}"]`).checked);await save('sc_implantacoes',{cadastradas:n,etapas,observacao:document.querySelector(`[data-sc-note="${id}"]`).value},id,'scImplMsg')}if(['diaria','implantacao','assistente'].includes(d.page||d.pageDirect)||e.target.id==='reload'||e.target.id==='assistantRefresh')load()});
+document.addEventListener('click',async e=>{const d=e.target.dataset;if(d.scSave||d.scDone){let id=d.scSave||d.scDone,r=daily.find(x=>x.id===id);if(!r||!own(r))return;if(scBusy||r.sc_transferido_para)return;let n=d.scDone?Math.max(r.meta,r.realizado):Number(document.querySelector(`[data-sc-count="${id}"]`).value);if(!Number.isInteger(n)||n<0||n>1000000)return err('scDailyMsg','Quantidade inválida');try{scBusy=true;let q=db.from('sc_atividades_diarias').update({realizado:n}).eq('id',id);if(r.sc_atualizado_em)q=q.eq('sc_atualizado_em',r.sc_atualizado_em);ck(await q.select('id').single());await load()}catch(error){err('scDailyMsg',{message:'Não foi possível salvar. A atividade pode ter sido alterada. Atualize a tela. '+error.message})}finally{scBusy=false;scRenderDaily()}}if(d.scImplSave){let id=d.scImplSave,r=impl.find(x=>x.id===id);if(!r||!own(r))return;let n=Number(document.querySelector(`[data-sc-cad="${id}"]`).value);if(!Number.isInteger(n)||n<0||(r.unidades>0&&n>r.unidades))return err('scImplMsg','Quantidade inválida');let etapas=phases.map((_,i)=>document.querySelector(`[data-sc-phase="${id}:${i}"]`).checked);await save('sc_implantacoes',{cadastradas:n,etapas,observacao:document.querySelector(`[data-sc-note="${id}"]`).value},id,'scImplMsg')}if(['diaria','implantacao','assistente'].includes(d.page||d.pageDirect)||e.target.id==='reload'||e.target.id==='assistantRefresh')load()});
+
+/* SERVIS SC — Gestão diária ampliada, 10/12/2026.
+   Atividades e documentos deste módulo não criam pesquisas, O.S. ou indicadores de satisfação. */
+let scDraft=null, scBusy=false, scFileBusy=false, scHistorySeq=0, scHistoryRows=[], scHistoryIdentity=null;
+let scContextUser=null;
+const scStamp=()=>profile?.user_id||null;
+const scUuid=()=>crypto.randomUUID();
+function scNextDate(d){const v=new Date(d+'T12:00:00Z');v.setUTCDate(v.getUTCDate()+1);return v.toISOString().slice(0,10)}
+function scValidDate(v){return /^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(Date.parse(v+'T12:00:00Z'))&&new Date(v+'T12:00:00Z').toISOString().slice(0,10)===v}
+const scInt=(v,nullable=false)=>{if(v===null||v===undefined||String(v).trim()==='')return nullable?null:NaN;const n=Number(v);return Number.isSafeInteger(n)&&n>=0&&n<=1000000?n:NaN};
+const scKey=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const scCategories=['Geral','Pesquisas','Atendimentos','Cadastros','Pendências','O.S.','Contratos','Implantações','Outros'];
+function scCategory(v){const key=scKey(v);return scCategories.find(x=>scKey(x)===key)||'Geral'}
+function scPriority(v){const key=scKey(v);return key==='critica'?'Crítica':key==='alta'?'Alta':'Normal'}
+function scCsvRows(text){
+ const rows=[];let row=[],cell='',quoted=false;
+ const first=text.split(/\r?\n/)[0]||'',delimiter=(first.match(/;/g)||[]).length>=(first.match(/,/g)||[]).length?';':',';
+ for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'){if(quoted&&text[i+1]==='"'){cell+='"';i++}else quoted=!quoted}
+ else if(c===delimiter&&!quoted){row.push(cell);cell=''}
+ else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);if(row.some(x=>x.trim()))rows.push(row);row=[];cell=''}
+ else cell+=c}
+ if(quoted)throw Error('CSV com aspas não fechadas.');
+ row.push(cell);if(row.some(x=>x.trim()))rows.push(row);return rows;
+}
+function scNormalizeItem(obj,type){
+ const o={};Object.entries(obj).forEach(([k,v])=>o[scKey(k)]=v);
+ const get=(...keys)=>{for(const key of keys)if(o[key]!==undefined&&o[key]!==null)return o[key];return ''};
+ const rawMeta=get('meta','planejado','quantidadeplanejada'),rawDone=get('realizado','realizadas','quantidaderealizada','quantidade');
+ const title=String(get('titulo','atividade','atividades','descricao','tarefa')).trim();
+ const note=String(get('detalhes','observacao','observacoes','relato')).trim();
+ let hora=String(get('hora','horario')).trim();if(/^\d{1}:\d{2}$/.test(hora))hora='0'+hora;
+ return {use:true,titulo:title,detalhes:note,categoria:scCategory(get('categoria')),meta:rawMeta===''?1:scInt(rawMeta),realizado:type==='planejamento'?0:scInt(rawDone,true),prioridade:scPriority(get('prioridade')),hora:hora.slice(0,5),alvo_id:'',versao:null};
+}
+function scParseDaily(text,type){
+ text=String(text||'').replace(/^\uFEFF/,'').trim();
+ if(!text)throw Error('Informe o conteúdo do relatório.');
+ if(text.length>200000)throw Error('O relatório ultrapassa 200 mil caracteres.');
+ let items;
+ if(/^[\[{]/.test(text)){
+  let j;try{j=JSON.parse(text)}catch(_){throw Error('JSON inválido. Revise as aspas, vírgulas e colchetes.')}
+  const list=Array.isArray(j)?j:j.itens;
+  if(!Array.isArray(list))throw Error('O JSON deve ser uma lista ou um objeto com itens.');
+  items=list.map(x=>{if(!x||typeof x!=='object'||Array.isArray(x))throw Error('Cada item JSON deve ser um objeto.');return scNormalizeItem(x,type)});
+ }else{
+  const head=text.split(/\r?\n/)[0],hasHeader=/[;,]/.test(head)&&scCsvRows(head)[0].some(x=>['atividade','titulo','tarefa','descricao'].includes(scKey(x)));
+  if(hasHeader){const data=scCsvRows(text),headers=data.shift();items=data.map(row=>scNormalizeItem(Object.fromEntries(headers.map((h,i)=>[h,row[i]??''])),type))}
+  else{
+   items=text.split(/\r?\n/).map(s=>s.trim()).filter(Boolean).map(line=>{
+    line=line.replace(/^(?:[-*•]\s+|\d+[.)]\s+)/,'');
+    // Somente uma quantidade explicitamente isolada após ":" é interpretada.
+    const m=line.match(/^(.{1,300}?):\s*(\d+)\s*$/),title=m?m[1]:line;
+    const item=scNormalizeItem({titulo:title.slice(0,300),detalhes:title.length>300?line:'',meta:type==='planejamento'&&m?m[2]:1,realizado:type==='realizado'&&m?m[2]:''},type);
+    if(/^\[(?:x|X)\]\s*/.test(item.titulo)){item.titulo=item.titulo.replace(/^\[[xX]\]\s*/,'');item.detalhes=(item.detalhes+'\nMarcado como feito no texto; confirme a quantidade.').trim()}
+    return item;
+   });
+  }
+ }
+ if(!items.length)throw Error('Nenhuma atividade encontrada.');
+ if(items.length>200)throw Error('Importe até 200 atividades por vez. Divida o relatório em partes.');
+ return items;
+}
+function scSummary(rows){
+ const planned=rows.filter(r=>r.sc_planejada!==false);
+ return {planned:planned.length,done:planned.filter(r=>r.realizado>=r.meta).length,
+ pending:planned.filter(r=>r.realizado<r.meta).length,extra:rows.filter(r=>r.sc_planejada===false).length,
+ rate:planned.length?Math.round(planned.filter(r=>r.realizado>=r.meta).length*100/planned.length):null};
+}
+function scVisibleRows(){const owner=el('scDailyOwnerFilter').value;return daily.filter(r=>!owner||r.owner===owner)}
+function scInvalidateDraft(){scDraft=null;el('scImportReview').classList.add('hidden');el('scImportRows').replaceChildren()}
+function scRenderDaily(){
+ const uid=scStamp();if(scContextUser!==uid){
+  scContextUser=uid;scHistorySeq++;scHistoryRows=[];scHistoryIdentity=null;el('scHistoryResult').replaceChildren();el('scHistoryMessage').textContent='';el('scHistoryExport').disabled=true;
+  scInvalidateDraft();el('scImportText').value='';el('scImportFile').value='';
+ }
+ el('scImportPanel').classList.toggle('hidden',!isAdmin());
+ const rows=scVisibleRows(),s=scSummary(rows);
+ el('scDailyKpi').innerHTML=kpi('Atividades planejadas',s.planned)+kpi('Planejadas concluídas',s.done)+kpi('Cumprimento',s.rate===null?'—':s.rate+'%')+kpi('Atividades extras',s.extra);
+ const groups=new Map();for(const r of rows){const key=r.owner+'\n'+(r.sc_categoria||'Geral');if(!groups.has(key))groups.set(key,{owner:r.owner,cat:r.sc_categoria||'Geral',plan:0,done:0,extra:0});
+ const g=groups.get(key);if(r.sc_planejada===false)g.extra+=r.realizado;else{g.plan+=r.meta;g.done+=r.realizado}}
+ el('scDailyCompare').innerHTML='<table><thead><tr><th>Colaboradora</th><th>Categoria</th><th>Meta planejada</th><th>Realizado no planejado</th><th>Saldo pendente</th><th>Realizado extra</th></tr></thead><tbody>'+[...groups.values()].map(g=>'<tr><td>'+esc(g.owner)+'</td><td>'+esc(g.cat)+'</td><td>'+g.plan+'</td><td>'+g.done+'</td><td>'+rows.filter(r=>r.owner===g.owner&&(r.sc_categoria||'Geral')===g.cat&&r.sc_planejada!==false).reduce((n,r)=>n+Math.max(0,r.meta-r.realizado),0)+'</td><td>'+g.extra+'</td></tr>').join('')+'</tbody></table>';
+ el('scCarryAll').disabled=scBusy||!rows.some(r=>own(r)&&r.realizado<r.meta&&!r.sc_transferido_para);
+ el('scDailyList').innerHTML=owners.map(o=>{
+  const entries=rows.filter(r=>r.owner===o).sort((a,b)=>({'Crítica':0,'Alta':1,'Normal':2}[a.prioridade]??2)-({'Crítica':0,'Alta':1,'Normal':2}[b.prioridade]??2));
+  return entries.length?'<h3>'+esc(o)+'</h3>'+entries.map(r=>{
+   const locked=!own(r)||!!r.sc_transferido_para||scBusy,done=r.realizado>=r.meta;
+   return '<article class="assistant-item '+(r.prioridade==='Crítica'?'critica':r.prioridade==='Alta'?'alta':'normal')+'"><strong>'+(done?'☑ ':'☐ ')+esc(r.titulo)+'</strong><p>'+esc(r.hora?.slice(0,5)||'Sem horário')+' · '+esc(r.prioridade)+' · '+esc(r.sc_categoria||'Geral')+' · '+r.realizado+'/'+r.meta+' · '+(r.sc_planejada===false?'Extra':'Planejada')+'</p>'+
+    (r.sc_detalhes?'<div class="note">'+esc(r.sc_detalhes)+'</div>':'')+
+    (r.sc_origem_id?'<p class="muted">Saldo recebido de uma atividade anterior.</p>':'')+
+    (r.sc_transferido_para?'<p class="status">Saldo transferido para '+fmt(r.sc_transferido_para)+'. Esta data conserva o resultado original.</p>':'')+
+    '<label>Realizado <input style="max-width:130px" type="number" min="0" max="1000000" step="1" value="'+r.realizado+'" data-sc-count="'+esc(r.id)+'" '+(locked?'disabled':'')+'></label> '+
+    '<button class="btn small" data-sc-save="'+esc(r.id)+'" '+(locked?'disabled':'')+'>Salvar</button> '+
+    '<button class="btn small" data-sc-done="'+esc(r.id)+'" '+(locked||done?'disabled':'')+'>Concluir</button> '+
+    '<button class="btn small" data-sc-carry="'+esc(r.id)+'" '+(locked||done?'disabled':'')+'>Transferir saldo</button></article>';
+  }).join(''):'';
+ }).join('')||'<p class="muted">Nenhuma atividade para esta data e colaboradora.</p>';
+}
+function scRenderDraft(){
+ if(!scDraft)return;
+ const {owner,day,type,items}=scDraft;
+ el('scImportContext').textContent=owner+' · '+fmt(day)+' · '+(type==='planejamento'?'Planejamento':'Realizado')+' · '+items.length+' itens';
+ const links=daily.filter(r=>r.owner===owner&&!r.sc_transferido_para);
+ el('scImportRows').innerHTML=items.map((r,i)=>'<tr data-sc-review="'+i+'">'+
+ '<td><input type="checkbox" data-sc-field="use" '+(r.use?'checked':'')+' aria-label="Incluir item '+(i+1)+'"></td>'+
+ '<td><input data-sc-field="titulo" maxlength="300" value="'+esc(r.titulo)+'" aria-label="Atividade"><textarea data-sc-field="detalhes" maxlength="10000" aria-label="Detalhes">'+esc(r.detalhes)+'</textarea></td>'+
+ '<td><select data-sc-field="categoria">'+scCategories.map(x=>'<option '+(r.categoria===x?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></td>'+
+ '<td><input data-sc-field="meta" type="number" min="1" max="1000" value="'+(Number.isFinite(r.meta)?r.meta:'')+'" '+(type==='realizado'?'disabled':'')+' aria-label="Meta"></td>'+
+ '<td><input data-sc-field="realizado" type="number" min="0" max="1000000" value="'+(Number.isFinite(r.realizado)?r.realizado:'')+'" '+(type==='planejamento'?'disabled':'')+' aria-label="Realizado"></td>'+
+ '<td><select data-sc-field="prioridade">'+['Normal','Alta','Crítica'].map(x=>'<option '+(r.prioridade===x?'selected':'')+'>'+x+'</option>').join('')+'</select><input data-sc-field="hora" type="time" value="'+esc(r.hora)+'" aria-label="Horário"></td>'+
+ '<td><select data-sc-field="alvo_id"><option value="">'+(type==='planejamento'?'Criar atividade planejada':'Criar atividade extra')+'</option>'+links.map(x=>'<option value="'+esc(x.id)+'" '+(x.id===r.alvo_id?'selected':'')+'>'+esc(x.titulo)+' ('+x.realizado+'/'+x.meta+')</option>').join('')+'</select></td></tr>').join('');
+ el('scImportReview').classList.remove('hidden');
+}
+function scPrepare(){
+ if(!isAdmin()||scBusy||scFileBusy)return;
+ try{
+  const day=el('scDay').value,owner=el('scImportOwner').value,type=el('scImportType').value,raw=el('scImportText').value;
+  if(!scValidDate(day))throw Error('Escolha uma data válida.');
+  scDraft={id:scUuid(),user:scStamp(),owner,day,type,raw,items:scParseDaily(raw,type)};
+  // Sugestões só são usadas quando existe exatamente um título compatível.
+  for(const r of scDraft.items){const found=daily.filter(x=>x.owner===owner&&!x.sc_transferido_para&&scKey(x.titulo)===scKey(r.titulo));if(found.length===1){r.alvo_id=found[0].id;r.versao=found[0].sc_atualizado_em}}
+  scRenderDraft();el('scImportMessage').textContent='Revise títulos, quantidades e vínculos. Nenhum dado foi salvo.';
+ }catch(e){scInvalidateDraft();err('scImportMessage',e)}
+}
+async function scReadFile(file){
+ if(!file||scBusy)return;scInvalidateDraft();scFileBusy=true;el('scPrepareImport').disabled=true;
+ const uid=scStamp();el('scImportMessage').textContent='Lendo arquivo...';
+ try{
+  if(file.size>5*1024*1024)throw Error('O arquivo deve ter até 5 MB.');
+  const ext=file.name.split('.').pop().toLowerCase();let text='';
+  if(['txt','csv','json'].includes(ext))text=await file.text();
+  else if(['xlsx','xls'].includes(ext)){
+   if(!window.XLSX)throw Error('Leitor de planilhas indisponível.');
+   const wb=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:false});
+   // Preserva todas as linhas de todas as abas, com um único cabeçalho.
+   let header=null,merged=[];
+   for(const name of wb.SheetNames){const csv=XLSX.utils.sheet_to_csv(wb.Sheets[name],{FS:';',blankrows:false});if(!csv.trim())continue;const rr=scCsvRows(csv),h=rr.shift();if(!header)header=h;
+    if(h.map(scKey).join('|')!==header.map(scKey).join('|'))throw Error('As abas da planilha precisam ter as mesmas colunas. Exporte a aba desejada como CSV.');
+    merged.push(...rr)}
+   if(!header)throw Error('Planilha vazia.');
+   text=[header,...merged].map(row=>row.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(';')).join('\n');
+  }else if(ext==='pdf'){
+   if(!window.pdfjsLib)throw Error('Leitor de PDF indisponível.');
+   pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+   const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+   try{if(pdf.numPages>30)throw Error('Use um PDF com até 30 páginas.');const pages=[];
+    for(let i=1;i<=pdf.numPages;i++){const page=await pdf.getPage(i),content=await page.getTextContent();let lines=[],line='',lastY=null;
+     for(const x of content.items){const y=x.transform?.[5];if(lastY!==null&&Math.abs(y-lastY)>3&&line){lines.push(line.trim());line=''}line+=x.str+' ';lastY=y;if(x.hasEOL){lines.push(line.trim());line='';lastY=null}}if(line.trim())lines.push(line.trim());pages.push(lines.join('\n'))}
+    text=pages.join('\n\n');
+   }finally{await pdf.destroy()}
+   if(text.replace(/\s/g,'').length<15)throw Error('O PDF não contém texto legível. Use o texto original ou uma planilha; imagens digitalizadas exigem OCR.');
+  }else throw Error('Formato não suportado. Use TXT, CSV, JSON, XLSX ou PDF com texto.');
+  if(text.length>200000)throw Error('O conteúdo ultrapassa 200 mil caracteres.');
+  if(uid!==scStamp())return;
+  el('scImportText').value=text;el('scImportMessage').textContent='Arquivo carregado: '+file.name+'. Clique em Revisar importação.';
+ }catch(e){if(uid===scStamp())err('scImportMessage',e)}
+ finally{scFileBusy=false;el('scPrepareImport').disabled=false}
+}
+async function scConfirm(){
+ if(!scDraft||scBusy||!isAdmin())return;
+ const d=scDraft,uid=scStamp();
+ try{
+  if(d.user!==uid||d.day!==el('scDay').value||d.owner!==el('scImportOwner').value||d.type!==el('scImportType').value||d.raw!==el('scImportText').value)throw Error('O contexto mudou. Revise a importação novamente.');
+  const list=d.items.filter(x=>x.use);if(!list.length)throw Error('Selecione pelo menos uma atividade.');
+  const seen=new Set();
+  for(const r of list){
+   if(!r.titulo.trim()||r.titulo.length>300||r.detalhes.length>10000)throw Error('Confira títulos e detalhes.');
+   if(d.type==='planejamento'&&(!Number.isInteger(r.meta)||r.meta<1||r.meta>1000))throw Error('A meta deve ser um inteiro de 1 a 1000.');
+   if(d.type==='realizado'&&(!Number.isInteger(r.realizado)||r.realizado<0||r.realizado>1000000))throw Error('Informe o realizado de cada item, inclusive zero quando aplicável.');
+   if(r.hora&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(r.hora))throw Error('Horário inválido.');
+   const key=r.alvo_id||scKey(r.titulo);if(seen.has(key))throw Error('Há atividades ou vínculos repetidos na revisão. Desmarque a duplicidade.');seen.add(key);
+   if(!r.alvo_id&&daily.some(x=>x.owner===d.owner&&scKey(x.titulo)===scKey(r.titulo)))throw Error('Já existe uma atividade com esse título no dia. Selecione o vínculo ou diferencie o título.');
+  }
+  scBusy=true;el('scConfirmImport').disabled=true;el('scImportMessage').textContent='Salvando relatório e atividades...';
+  const result=await db.rpc('sc_importar_diario_v2',{p_id:d.id,p_dia:d.day,p_owner:d.owner,p_tipo:d.type,p_texto:d.raw,p_itens:list.map(r=>({titulo:r.titulo.trim(),detalhes:r.detalhes,categoria:r.categoria,meta:d.type==='planejamento'?r.meta:1,realizado:d.type==='realizado'?r.realizado:0,prioridade:r.prioridade,hora:r.hora||null,alvo_id:r.alvo_id||null,versao:r.versao}))});
+  ck(result);if(uid!==scStamp())return;
+  scInvalidateDraft();el('scImportText').value='';el('scImportFile').value='';await load();
+  el('scImportMessage').textContent='Relatório completo e '+list.length+' atividades salvos.';
+ }catch(e){if(uid===scStamp())err('scImportMessage',e)}
+ finally{scBusy=false;el('scConfirmImport').disabled=false;scRenderDaily()}
+}
+async function scCarry(ids){
+ if(scBusy||!ids.length)return;
+ const uid=scStamp(),day=el('scDay').value,target=scNextDate(day);
+ try{
+  const rows=daily.filter(r=>ids.includes(r.id)&&own(r)&&!r.sc_transferido_para&&r.realizado<r.meta);
+  if(!rows.length)throw Error('Nenhuma pendência disponível.');
+  if(!confirm('Transferir o saldo de '+rows.length+' atividade(s) de '+fmt(day)+' para '+fmt(target)+'? A data original manterá o resultado registrado.'))return;
+  scBusy=true;scRenderDaily();
+  const result=await db.rpc('sc_transferir_diario_v2',{p_ids:rows.map(x=>x.id),p_dia:day,p_destino:target});ck(result);
+  if(uid!==scStamp())return;await load();el('scDailyMsg').textContent='Saldos transferidos para '+fmt(target)+'.';
+ }catch(e){if(uid===scStamp())err('scDailyMsg',e)}
+ finally{scBusy=false;scRenderDaily()}
+}
+async function scFetchAll(table,configure){
+ const rows=[];for(let offset=0;;offset+=500){const result=await configure(db.from(table).select('*')).range(offset,offset+499);ck(result);rows.push(...(result.data||[]));if((result.data||[]).length<500)break;if(rows.length>=20000)throw Error('Consulta muito extensa. Reduza o período para até 20 mil registros.')}return rows;
+}
+async function scHistory(){
+ if(!profile||!db)return;
+ const token=++scHistorySeq,uid=scStamp(),owner=el('scHistoryOwner').value,start=el('scHistoryStart').value,end=el('scHistoryEnd').value;
+ scHistoryRows=[];scHistoryIdentity=null;el('scHistoryExport').disabled=true;el('scHistoryResult').replaceChildren();
+ try{
+  if(!scValidDate(start)||!scValidDate(end)||start>end)throw Error('Informe um intervalo válido.');
+  if((Date.parse(end)-Date.parse(start))/86400000>366)throw Error('Consulte até 366 dias por vez.');
+  el('scHistoryMessage').textContent='Consultando histórico...';
+  const filter=q=>{q=q.gte('dia',start).lte('dia',end);return owner?q.eq('owner',owner):q};
+  const [rows,docs,audits]=await Promise.all([
+   scFetchAll('sc_atividades_diarias',q=>filter(q).order('dia',{ascending:false}).order('id')),
+   scFetchAll('sc_diario_relatorios',q=>filter(q).order('dia',{ascending:false}).order('id')),
+   scFetchAll('sc_diario_historico',q=>filter(q).order('criado_em',{ascending:false}).order('id'))
+  ]);
+  if(token!==scHistorySeq||uid!==scStamp())return;
+  scHistoryRows=rows;scHistoryIdentity={uid,owner,start,end};
+  const s=scSummary(rows);
+  const table='<div class="scroll"><table><thead><tr><th>Dia</th><th>Colaboradora</th><th>Atividade</th><th>Tipo</th><th>Meta</th><th>Realizado</th><th>Situação</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+fmt(r.dia)+'</td><td>'+esc(r.owner)+'</td><td>'+esc(r.titulo)+'</td><td>'+(r.sc_planejada===false?'Extra':'Planejada')+'</td><td>'+r.meta+'</td><td>'+r.realizado+'</td><td>'+(r.sc_transferido_para?'Transferida para '+fmt(r.sc_transferido_para):r.realizado>=r.meta?'Concluída':'Pendente')+'</td></tr>').join('')+'</tbody></table></div>';
+  const docsHtml=docs.map(r=>'<details class="panel"><summary>'+fmt(r.dia)+' · '+esc(r.owner)+' · '+esc(r.tipo)+' · '+esc(new Date(r.criado_em).toLocaleString('pt-BR'))+'</summary><div class="note">'+esc(r.texto)+'</div></details>').join('');
+  const auditHtml=audits.map(r=>{const a=r.depois||{},b=r.antes||{};return '<p>'+esc(new Date(r.criado_em).toLocaleString('pt-BR'))+' · '+esc(r.owner)+' · '+esc(a.titulo||b.titulo||'Atividade')+' · '+esc(r.acao)+' · Realizado: '+esc(b.realizado??'—')+' → '+esc(a.realizado??'—')+' · Meta: '+esc(b.meta??'—')+' → '+esc(a.meta??'—')+'</p>'}).join('');
+  el('scHistoryResult').innerHTML='<p>'+rows.length+' atividades · '+s.done+'/'+s.planned+' planejadas concluídas · '+s.extra+' extras.</p>'+table+'<h3>Relatórios completos</h3>'+(docsHtml||'<p class="muted">Nenhum relatório importado no período.</p>')+'<details><summary>Alterações registradas ('+audits.length+')</summary>'+auditHtml+'</details>';
+  el('scHistoryExport').disabled=!rows.length;el('scHistoryMessage').textContent='Histórico atualizado. Atividades anteriores à atualização aparecem sem auditoria retroativa.';
+ }catch(e){if(token===scHistorySeq&&uid===scStamp())err('scHistoryMessage',e)}
+}
+function scDownload(name,content){const blob=new Blob(['\uFEFF'+content],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function scExportHistory(){
+ const ctx=scHistoryIdentity;if(!ctx||ctx.uid!==scStamp()||ctx.owner!==el('scHistoryOwner').value||ctx.start!==el('scHistoryStart').value||ctx.end!==el('scHistoryEnd').value)return;
+ const safe=v=>{let s=String(v??'');if(/^[\s]*[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+ const data=[['Dia','Colaboradora','Atividade','Categoria','Tipo','Meta','Realizado','Transferida para','Detalhes'],...scHistoryRows.map(r=>[r.dia,r.owner,r.titulo,r.sc_categoria||'Geral',r.sc_planejada===false?'Extra':'Planejada',r.meta,r.realizado,r.sc_transferido_para||'',r.sc_detalhes||''])];
+ scDownload('historico-sc-'+ctx.start+'-'+ctx.end+'.csv',data.map(r=>r.map(safe).join(';')).join('\r\n'));
+}
+function scInit(){
+ el('scImportOwner').innerHTML=owners.map(o=>'<option>'+o+'</option>').join('');
+ for(const id of ['scHistoryOwner','scDailyOwnerFilter'])el(id).innerHTML='<option value="">Todas as colaboradoras</option>'+owners.map(o=>'<option>'+o+'</option>').join('');
+ el('scHistoryEnd').value=today();const start=new Date(today()+'T12:00:00Z');start.setUTCDate(start.getUTCDate()-29);el('scHistoryStart').value=start.toISOString().slice(0,10);
+ el('scDailyOwnerFilter').addEventListener('change',scRenderDaily);
+ el('scPrepareImport').onclick=scPrepare;el('scConfirmImport').onclick=scConfirm;el('scCancelImport').onclick=()=>{if(!scBusy)scInvalidateDraft()};
+ for(const id of ['scImportOwner','scImportType','scDay'])el(id).addEventListener('change',()=>{if(!scBusy)scInvalidateDraft()});
+ el('scImportText').addEventListener('input',()=>{if(!scBusy)scInvalidateDraft()});
+ el('scImportFile').onchange=e=>scReadFile(e.target.files[0]);
+ el('scImportRows').addEventListener('change',e=>{
+  if(!scDraft||scBusy)return;const tr=e.target.closest('[data-sc-review]'),key=e.target.dataset.scField;if(!tr||!key)return;const r=scDraft.items[Number(tr.dataset.scReview)];
+  r[key]=key==='use'?e.target.checked:['meta','realizado'].includes(key)?scInt(e.target.value,true):e.target.value;
+  if(key==='alvo_id'){const target=daily.find(x=>x.id===r.alvo_id);r.versao=target?.sc_atualizado_em||null}
+ });
+ el('scCarryAll').onclick=()=>scCarry(scVisibleRows().filter(r=>own(r)&&!r.sc_transferido_para&&r.realizado<r.meta).map(r=>r.id));
+ el('scHistoryLoad').onclick=scHistory;el('scHistoryExport').onclick=scExportHistory;
+ for(const id of ['scHistoryOwner','scHistoryStart','scHistoryEnd'])el(id).addEventListener('change',()=>{scHistorySeq++;scHistoryRows=[];scHistoryIdentity=null;el('scHistoryResult').replaceChildren();el('scHistoryExport').disabled=true;el('scHistoryMessage').textContent='Clique em Consultar histórico para aplicar os filtros.'});
+ el('scDownloadTemplate').onclick=()=>scDownload('modelo-diario-sc.csv','Atividade;Categoria;Meta;Realizado;Prioridade;Horário;Observação\r\nPesquisas de satisfação;Pesquisas;16;12;Alta;09:00;Contatos com síndicos\r\nAtualização cadastral;Cadastros;5;3;Normal;14:00;Unidades da carteira');
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-sc-carry]');if(b)scCarry([b.dataset.scCarry])});
+ el('logout').addEventListener('click',()=>{scHistorySeq++;scHistoryRows=[];scHistoryIdentity=null;scInvalidateDraft();el('scHistoryResult').replaceChildren();el('scImportText').value='';el('scImportFile').value=''});
+}
+scInit();
+
 const oldLoad=loadData;loadData=async function(){await oldLoad();await load()};
 })();
 </script></body></html>
